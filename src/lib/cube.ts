@@ -14,6 +14,7 @@ interface CubeRow {
     image_normal?: string
     image_small?: string
     scryfall_id?: string
+    elo?: number | string
   }
 }
 
@@ -43,6 +44,15 @@ export function parseCubeId(input: string): string | null {
   return null
 }
 
+function asElo(value: number | string | undefined): number | null {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : null
+  if (typeof value === 'string' && value.trim()) {
+    const parsed = Number(value)
+    return Number.isFinite(parsed) ? parsed : null
+  }
+  return null
+}
+
 function asNumber(value: number | string | undefined): number {
   if (typeof value === 'number') return Number.isFinite(value) ? value : 0
   if (typeof value === 'string' && value.trim()) {
@@ -63,6 +73,7 @@ function asCard(row: CubeRow, index: number): Card | null {
     typeLine: row.type_line || details?.type || '',
     colors: details?.colors ?? row.colors ?? [],
     image: details?.image_normal || details?.image_small || '',
+    elo: asElo(details?.elo),
   }
 }
 

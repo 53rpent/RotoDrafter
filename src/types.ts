@@ -5,6 +5,7 @@ export interface Card {
   typeLine: string
   colors: string[]
   image: string
+  elo: number | null
 }
 
 export interface Cube {
@@ -18,6 +19,7 @@ export type PickFlag = 'mine' | 'taken' | 'open' | 'unknown'
 export type ColumnRole = 'mine' | 'other' | 'ignore'
 export type SortMode = 'cmc' | 'color' | 'type' | 'name'
 export type PoolFilter = 'all' | 'mine' | 'taken' | 'open'
+export type PoolSort = 'name' | 'elo'
 export type CardKind = 'land' | 'creature' | 'noncreature'
 
 export interface PlayerColumn {

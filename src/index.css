@@ -166,6 +166,16 @@ input:focus, select:focus, button:focus-visible {
 
 .pick-head input { width: 100%; }
 
+.pool-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pool-sort select { flex: 1; }
+
 .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
 .filters button {
@@ -198,11 +208,15 @@ input:focus, select:focus, button:focus-visible {
 .pool-row[data-flag="taken"] { border-left-color: var(--taken); }
 .pool-row.dragging { opacity: 0.45; }
 
-.pool-cmc {
+.pool-row.has-elo { grid-template-columns: 28px 42px minmax(0, 1fr) auto; }
+
+.pool-cmc, .pool-elo {
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   text-align: center;
 }
+
+.pool-elo { font-size: 12px; }
 
 .pool-copy { display: flex; flex-direction: column; min-width: 0; }
 

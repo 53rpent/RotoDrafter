@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { category } from '../src/lib/cardKind.ts'
 import { columnIdFor, groupDeck } from '../src/lib/columns.ts'
 import { parseCubeId } from '../src/lib/cube.ts'
+import { comparePoolCards } from '../src/lib/poolSort.ts'
 import { addCard, emptyDeck, removeCard, reorderColumn } from '../src/lib/deck.ts'
 import { normalizeCardName, resolveName, buildNameIndex } from '../src/lib/names.ts'
 import { buildOwnership } from '../src/lib/ownership.ts'
@@ -15,6 +16,7 @@ function card(partial: Partial<Card> & Pick<Card, 'id' | 'name'>): Card {
     typeLine: 'Creature — Human',
     colors: ['W'],
     image: '',
+    elo: null,
     ...partial,
   }
 }
@@ -130,5 +132,14 @@ assert.equal(parseCubeId('https://example.com/nope'), null)
 const sheet = parseSpreadsheetUrl('https://docs.google.com/spreadsheets/d/abc123_XYZ-longidenough1234567890/edit#gid=4')
 assert.equal(sheet?.id, 'abc123_XYZ-longidenough1234567890')
 assert.equal(sheet?.gid, 4)
+
+const high = card({ id: 'high', name: 'Sol Ring', elo: 1600 })
+const mid = card({ id: 'mid', name: 'Birds of Paradise', elo: 1400 })
+const low = card({ id: 'low', name: 'Abandon Hope', elo: 1100 })
+const missing = card({ id: 'missing', name: 'Aardvark', elo: null })
+const ranked = [low, missing, high, mid].sort((a, b) => comparePoolCards(a, b, 'elo'))
+assert.deepEqual(ranked.map((entry) => entry.id), ['high', 'mid', 'low', 'missing'])
+const named = [mid, high, low].sort((a, b) => comparePoolCards(a, b, 'name'))
+assert.deepEqual(named.map((entry) => entry.name), ['Abandon Hope', 'Birds of Paradise', 'Sol Ring'])
 
 console.log('logic tests passed')

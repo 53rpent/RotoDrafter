@@ -1,7 +1,7 @@
 import { useDraggable } from '@dnd-kit/core'
 import type { KeyboardEvent, RefObject } from 'react'
 import { formatCmc } from '../lib/cardKind.ts'
-import type { Card, PickFlag, PoolFilter } from '../types.ts'
+import type { Card, PickFlag, PoolFilter, PoolSort } from '../types.ts'
 
 export interface PoolEntry {
   card: Card
@@ -15,6 +15,8 @@ interface PicklistProps {
   onQuery: (value: string) => void
   filter: PoolFilter
   onFilter: (filter: PoolFilter) => void
+  poolSort: PoolSort
+  onPoolSort: (sort: PoolSort) => void
   counts: Record<PoolFilter, number>
   sheetLoaded: boolean
   entries: PoolEntry[]
@@ -35,6 +37,8 @@ export function Picklist({
   onQuery,
   filter,
   onFilter,
+  poolSort,
+  onPoolSort,
   counts,
   sheetLoaded,
   entries,
@@ -54,6 +58,17 @@ export function Picklist({
           aria-label="Search cube"
           spellCheck={false}
         />
+        <label className="pool-sort">
+          Sort
+          <select
+            value={poolSort}
+            onChange={(event) => onPoolSort(event.target.value as PoolSort)}
+            aria-label="Sort pick list"
+          >
+            <option value="name">Name</option>
+            <option value="elo">ELO</option>
+          </select>
+        </label>
         <div className="filters" role="group" aria-label="Pick status">
           {FILTERS.map((item) => (
             <button
@@ -73,14 +88,16 @@ export function Picklist({
         {entries.length === 0 ? (
           <p className="results-empty">No cards match.</p>
         ) : (
-          entries.map((entry) => <PoolRow key={entry.card.id} entry={entry} onAdd={onAdd} />)
+          entries.map((entry) => (
+            <PoolRow key={entry.card.id} entry={entry} onAdd={onAdd} showElo={poolSort === 'elo'} />
+          ))
         )}
       </div>
     </aside>
   )
 }
 
-function PoolRow({ entry, onAdd }: { entry: PoolEntry; onAdd: (id: string) => void }) {
+function PoolRow({ entry, onAdd, showElo }: { entry: PoolEntry; onAdd: (id: string) => void; showElo: boolean }) {
   const { card, flag, label, inDeck } = entry
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
     id: `pool:${card.id}`,
@@ -89,7 +106,7 @@ function PoolRow({ entry, onAdd }: { entry: PoolEntry; onAdd: (id: string) => vo
   return (
     <div
       ref={setNodeRef}
-      className={isDragging ? 'pool-row dragging' : 'pool-row'}
+      className={['pool-row', showElo ? 'has-elo' : '', isDragging ? 'dragging' : ''].filter(Boolean).join(' ')}
       data-flag={flag}
       {...attributes}
       {...listeners}
@@ -100,6 +117,11 @@ function PoolRow({ entry, onAdd }: { entry: PoolEntry; onAdd: (id: string) => vo
       }}
     >
       <span className="pool-cmc">{formatCmc(card.cmc)}</span>
+      {showElo ? (
+        <span className="pool-elo" title="Cube ELO">
+          {card.elo == null ? '—' : Math.round(card.elo)}
+        </span>
+      ) : null}
       <span className="pool-copy">
         <span className="pool-name">{card.name}</span>
         <span className="pool-type">{card.typeLine}</span>

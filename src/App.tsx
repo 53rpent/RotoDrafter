@@ -20,11 +20,12 @@ import { fetchCube } from './lib/cube.ts'
 import { addCard, removeCard, reorderColumn } from './lib/deck.ts'
 import { requestSheetToken, type GoogleSession } from './lib/google.ts'
 import { buildOwnership } from './lib/ownership.ts'
+import { comparePoolCards } from './lib/poolSort.ts'
 import { cardMatches } from './lib/search.ts'
 import { chooseSheetTab, fetchSheetRows, fetchSpreadsheet, parsePlayerColumns, parseSpreadsheetUrl } from './lib/sheets.ts'
 import { deckStats } from './lib/stats.ts'
 import { loadDeck, loadSettings, roleKey, saveDeck, saveSettings } from './lib/storage.ts'
-import type { Card, ColumnRole, Cube, DeckState, PickFlag, PoolFilter, SheetSnapshot, SortMode } from './types.ts'
+import type { Card, ColumnRole, Cube, DeckState, PickFlag, PoolFilter, PoolSort, SheetSnapshot, SortMode } from './types.ts'
 
 const collisionDetection: CollisionDetection = (args) => {
   const hits = pointerWithin(args)
@@ -55,6 +56,7 @@ export default function App() {
   const [panelOpen, setPanelOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<PoolFilter>('all')
+  const [poolSort, setPoolSort] = useState<PoolSort>('name')
   const [sortMode, setSortMode] = useState<SortMode>('cmc')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [lastAddedId, setLastAddedId] = useState<string | null>(null)
@@ -183,13 +185,13 @@ export default function App() {
             : 'Open'
       entries.push({ card, flag, label, inDeck: deckIdSet.has(card.id) })
     }
-    entries.sort((a, b) => a.card.name.localeCompare(b.card.name))
+    entries.sort((a, b) => comparePoolCards(a.card, b.card, poolSort))
     const visible =
       filter === 'all'
         ? entries
         : entries.filter((entry) => entry.flag === filter || (filter === 'open' && entry.flag === 'unknown'))
     return { entries: visible, counts }
-  }, [cube, query, ownership, deckIdSet, filter])
+  }, [cube, query, ownership, deckIdSet, filter, poolSort])
 
   const summary = useMemo(() => {
     if (!ownership || !cube) return null
@@ -456,6 +458,8 @@ export default function App() {
             onQuery={setQuery}
             filter={filter}
             onFilter={setFilter}
+            poolSort={poolSort}
+            onPoolSort={setPoolSort}
             counts={pool.counts}
             sheetLoaded={Boolean(ownership)}
             entries={pool.entries}
