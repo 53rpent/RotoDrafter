@@ -112,10 +112,6 @@ export default function App() {
   }, [lastAddedId])
 
   useEffect(() => {
-    document.title = cube ? `${deck.ids.length} · ${cube.name}` : 'Rotisserie draft'
-  }, [cube, deck.ids.length])
-
-  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target
       const typing =
@@ -357,6 +353,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
+        <div className="title-card">RotoDrafter</div>
         <form
           className="cube-form"
           onSubmit={(event) => {

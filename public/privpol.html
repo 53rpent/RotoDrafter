@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy policy · Rotisserie draft</title>
+    <style>
+      :root {
+        color: #e7ebf0;
+        background: #14171c;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      body { margin: 0; }
+      main {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      a { color: #8eb4ea; }
+      h1 { font-size: 1.6rem; font-weight: 650; margin: 0 0 8px; }
+      h2 { font-size: 1.05rem; margin: 28px 0 8px; }
+      p, li { color: #d5dbe3; }
+      .meta { color: #93a0ae; margin: 0 0 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Privacy policy</h1>
+      <p class="meta">Rotisserie draft · <a href="https://roto.amatveyenko.com">roto.amatveyenko.com</a></p>
+      <p class="meta">Effective December 17, 2026</p>
+
+      <p>
+        Rotisserie draft is a deckbuilding page for a Magic: The Gathering rotisserie draft.
+        This policy describes what the page does with information, including data from Google.
+      </p>
+
+      <h2>Google account and Sheets</h2>
+      <p>
+        Sign-in is optional. It is used only when you load pick data from a Google Sheet.
+        The page requests one permission: read-only access to Google Sheets
+        (<code>https://www.googleapis.com/auth/spreadsheets.readonly</code>).
+        It does not request your email address, your name, or access to other files in Drive.
+      </p>
+      <p>
+        After you sign in, the page reads the spreadsheet you paste in and the tab you select.
+        It uses the cell values to color cards green, yellow, or red on your deck board.
+        Those requests go from your browser to Google. The spreadsheet contents are not sent to
+        the operator of this site and are not stored on a server run for this site.
+      </p>
+      <p>
+        The Google access token is kept in memory in that browser tab. It is not written to
+        local storage and it is discarded when the tab closes or the token expires.
+        You choose which Google account to use. You can revoke the page’s access at any time
+        from <a href="https://myaccount.google.com/permissions">your Google Account permissions</a>.
+      </p>
+      <p>
+        Use of information received from Google APIs adheres to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+        including the Limited Use requirements. Sheet data is used only to show pick status in this page.
+        It is not sold, used for advertising, or used to train models.
+      </p>
+
+      <h2>Information stored on your device</h2>
+      <p>
+        The page saves a few settings in your browser’s local storage so they are still there
+        the next time you open it: the CubeCobra link, the spreadsheet link, the selected sheet tab,
+        which columns you marked as yours, and the cards on your deck board.
+        That information stays on your device. Clearing site data for roto.amatveyenko.com removes it.
+      </p>
+
+      <h2>CubeCobra</h2>
+      <p>
+        When you load a cube, your browser requests the public cube list from CubeCobra.
+        That request includes the cube id from the link you entered. CubeCobra’s own policy applies to that request.
+      </p>
+
+      <h2>Hosting</h2>
+      <p>
+        The page is a static site hosted on Cloudflare. Cloudflare receives the usual connection data
+        needed to serve the files, such as IP address and the URL requested. This site does not run a
+        separate account system and does not keep a database of drafters.
+      </p>
+
+      <h2>Sharing</h2>
+      <p>
+        Sheet contents and your deck are not shared with the site operator, advertisers, or other drafters
+        by this page. Google and Cloudflare process the requests described above as the services that
+        provide sign-in, the Sheets API, and hosting.
+      </p>
+
+      <h2>Children</h2>
+      <p>This page is not directed at children under 13.</p>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, the updated text will be posted at this address and the effective date will change.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this policy: <a href="mailto:amatveyenko@outlook.com">amatveyenko@outlook.com</a>.
+      </p>
+    </main>
+  </body>
+</html>
